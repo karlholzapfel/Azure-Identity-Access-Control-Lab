@@ -41,6 +41,6 @@ No business-role test identity is authorized to:
 - Entra identities: Provisioned
 - Security groups: Provisioned
 - Group memberships: Verified
-- Azure RBAC assignments: Pending
+- Azure RBAC assignments: Implemented and verified
 - SQL permissions: Pending
 - Authorization testing: Pending
