@@ -1,0 +1,99 @@
+NORTHSTAR FINANCIAL SERVICES
+AZURE AUTHORIZATION TEST EVIDENCE
+Date: 2026-12-16
+
+Evidence type: Sanitized summary of observed test results
+Method: Azure PowerShell and Azure Resource Manager API
+
+ID      IDENTITY       TARGET    ACTION  EXPECTED ACTUAL RESULT
+----------------------------------------------------------------
+SOC-01  ns-soc01       Security  READ    ALLOW    ALLOW  PASS
+SOC-02  ns-soc01       Finance   READ    DENY     DENY   PASS
+SOC-03  ns-soc01       Infra     READ    DENY     DENY   PASS
+SOC-04  ns-soc01       Security  WRITE   DENY     DENY   PASS
+
+SEC-01  ns-secadmin01  Security  READ    ALLOW    ALLOW  PASS
+SEC-02  ns-secadmin01  Finance   READ    DENY     DENY   PASS
+SEC-03  ns-secadmin01  Infra     READ    ALLOW    ALLOW  PASS
+SEC-04  ns-secadmin01  Security  WRITE   ALLOW    ALLOW  PASS
+SEC-05  ns-secadmin01  Finance   WRITE   DENY     DENY   PASS
+SEC-06  ns-secadmin01  Infra     WRITE   DENY     DENY   PASS
+
+FIN-01  ns-finance01   Security  READ    DENY     DENY   PASS
+FIN-02  ns-finance01   Finance   READ    ALLOW    ALLOW  PASS
+FIN-03  ns-finance01   Infra     READ    DENY     DENY   PASS
+FIN-04  ns-finance01   Security  WRITE   DENY     DENY   PASS
+FIN-05  ns-finance01   Finance   WRITE   DENY     DENY   PASS
+FIN-06  ns-finance01   Infra     WRITE   DENY     DENY   PASS
+
+INF-01  ns-infra01     Security  READ    DENY     DENY   PASS
+INF-02  ns-infra01     Finance   READ    DENY     DENY   PASS
+INF-03  ns-infra01     Infra     READ    ALLOW    ALLOW  PASS
+INF-04  ns-infra01     Security  WRITE   DENY     DENY   PASS
+INF-05  ns-infra01     Finance   WRITE   DENY     DENY   PASS
+INF-06  ns-infra01     Infra     WRITE   ALLOW    ALLOW  PASS
+
+AUD-01  ns-auditor01   Security  READ    ALLOW    ALLOW  PASS
+AUD-02  ns-auditor01   Finance   READ    ALLOW    ALLOW  PASS
+AUD-03  ns-auditor01   Infra     READ    ALLOW    ALLOW  PASS
+AUD-04  ns-auditor01   Security  WRITE   DENY     DENY   PASS
+AUD-05  ns-auditor01   Finance   WRITE   DENY     DENY   PASS
+AUD-06  ns-auditor01   Infra     WRITE   DENY     DENY   PASS
+
+BASELINE SUMMARY
+----------------
+Executed: 28
+Passed: 28
+Failed: 0
+Inconclusive: 0
+Not executed: 2 SOC cross-scope write tests
+
+READ OPERATION
+--------------
+Microsoft.Resources/subscriptions/resourceGroups/read
+
+Observed API responses:
+HTTP 200 - Authorized
+HTTP 403 - Forbidden
+
+WRITE OPERATION
+---------------
+Microsoft.Resources/tags/write
+
+Observed responses:
+Successful tag modification - Authorized
+Authorization error - Denied
+
+SIMULATED MISCONFIGURATION
+--------------------------
+Principal: SG-Northstar-SOC-Analysts
+Scope: rg-northstar-security
+Approved role: Reader
+Excessive role: Contributor
+
+Assignment detected: YES
+Excessive write access confirmed: YES
+
+REMEDIATION
+-----------
+Contributor assignment removed: YES
+Reader assignment preserved: YES
+Authorized read retained: PASS
+Unauthorized write denied: PASS
+
+CLEANUP
+-------
+Security RG: CLEANUP COMPLETE
+Infrastructure RG: CLEANUP COMPLETE
+
+Remaining tag keys:
+Environment
+Project
+
+FINAL STATUS
+------------
+All executed baseline tests passed.
+Simulated finding remediated and verified.
+
+Tenant IDs, subscription IDs, object IDs, and full
+account identifiers omitted from this evidence summary.
