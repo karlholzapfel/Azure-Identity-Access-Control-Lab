@@ -1,0 +1,165 @@
+NORTHSTAR FINANCIAL SERVICES
+SQL SERVER AUTHORIZATION AND AUDITING EVIDENCE
+
+Assessment Date: 2026-12-17
+Database: NorthstarIAM
+Environment: Local SQL Server Express
+
+EVIDENCE TYPE
+-------------
+Sanitized summary of observed SQL Server query results,
+authorization test messages, and native audit records.
+
+This file is not an original SQL Server audit log.
+
+ENVIRONMENT VERIFICATION
+------------------------
+Edition: Express (64-bit)
+ProductVersion: 17.0.1000.7
+ProductLevel: RTM
+WindowsAuthOnly: 1
+IsSysAdmin: 1
+
+DATABASE VERIFICATION
+---------------------
+Employees: 3 records
+FinancialTransactions: 3 records
+SecurityEvents: 3 records
+
+IDENTITY AND ROLE VERIFICATION
+------------------------------
+role_auditors              ns_auditor01
+role_finance_analysts      ns_finance01
+role_infrastructure_admins ns_infra01
+role_security_admins       ns_secadmin01
+role_soc_analysts          ns_soc01
+
+AuthenticationType: NONE (all five database users)
+
+CONFIGURED PERMISSIONS
+----------------------
+role_auditors
+  GRANT SELECT dbo.vw_AuditEmployees
+  GRANT SELECT dbo.vw_AuditFinancialTransactions
+  GRANT SELECT dbo.vw_AuditSecurityEvents
+
+role_finance_analysts
+  GRANT SELECT dbo.FinancialTransactions
+
+role_security_admins
+  GRANT SELECT dbo.SecurityEvents
+
+role_soc_analysts
+  GRANT SELECT dbo.SecurityEvents
+
+role_infrastructure_admins
+  No explicit business-data permissions configured.
+
+Total explicit SELECT grants: 6
+
+AUTHORIZATION TEST RESULTS
+--------------------------
+SQL-001: PASS - Authorized read succeeded
+SQL-002: PASS - Unauthorized read denied
+SQL-003: PASS - Authorized read succeeded
+SQL-004: PASS - Authorized read succeeded
+SQL-005: PASS - Unauthorized read denied
+SQL-006: PASS - Employee audit view accessible
+SQL-007: PASS - Financial audit view accessible
+SQL-008: PASS - Security audit view accessible
+SQL-009: PASS - Restricted salary access denied
+SQL-010: PASS - Unauthorized insert denied
+SQL-011: PASS - Unauthorized update denied
+SQL-012: PASS - Unauthorized delete denied
+
+Total Tests: 12
+Passed: 12
+Failed: 0
+
+AUTHORIZATION ERROR EVIDENCE
+----------------------------
+SQL-002:
+The SELECT permission was denied on the object
+'FinancialTransactions', database 'NorthstarIAM',
+schema 'dbo'.
+
+SQL-005 and SQL-009:
+The SELECT permission was denied on the object
+'Employees', database 'NorthstarIAM', schema 'dbo'.
+
+SQL-010:
+The INSERT permission was denied on the object
+'SecurityEvents', database 'NorthstarIAM', schema 'dbo'.
+
+SQL-011:
+The UPDATE permission was denied on the object
+'FinancialTransactions', database 'NorthstarIAM',
+schema 'dbo'.
+
+SQL-012:
+The DELETE permission was denied on the object
+'vw_AuditEmployees', database 'NorthstarIAM',
+schema 'dbo'.
+
+AUDIT CONFIGURATION VERIFICATION
+--------------------------------
+Server Audit: NorthstarIAM_Audit
+Enabled: 1
+
+Database Audit Specification: NorthstarIAM_DataAccess
+Enabled: 1
+
+Audit Engine Status: STARTED
+
+OBSERVED NATIVE AUDIT RECORDS
+-----------------------------
+Source: sys.fn_get_audit_file
+Database: NorthstarIAM
+Schema: dbo
+Time Zone: UTC
+
+2026-12-17 18:48:04.7876958
+Identity: ns_finance01
+ActionID: UP
+PermissionCheckSucceeded: 0
+Object: FinancialTransactions
+
+2026-12-17 18:48:04.7848061
+Identity: ns_finance01
+ActionID: SL
+PermissionCheckSucceeded: 1
+Object: FinancialTransactions
+
+2026-12-17 18:48:04.7227923
+Identity: ns_soc01
+ActionID: SL
+PermissionCheckSucceeded: 1
+Object: SecurityEvents
+
+2026-12-17 18:48:04.7227923
+Identity: ns_soc01
+ActionID: SL
+PermissionCheckSucceeded: 0
+Object: FinancialTransactions
+
+AUDIT ANALYSIS
+--------------
+The Finance Analyst UPDATE statement generated separate
+SELECT and UPDATE permission checks.
+
+SELECT permission was available.
+UPDATE permission was denied.
+
+A successful SELECT permission check associated with an
+UPDATE statement does not establish successful modification.
+
+SESSION SAFETY VERIFICATION
+---------------------------
+RestoredIdentity: dbo
+OpenTransactions: 0
+
+FINAL ASSESSMENT
+----------------
+Authorization Tests: 12/12 PASS
+Audit Validation Scenarios: 3/3 PASS
+Relevant Native Audit Records: 4
