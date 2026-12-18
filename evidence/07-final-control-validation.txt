@@ -1,0 +1,83 @@
+NORTHSTAR FINANCIAL SERVICES
+FINAL SECURITY CONTROL VALIDATION
+
+Assessment Date: 2026-12-18
+Evidence Type: Sanitized summary of observed results
+
+AZURE RBAC CONFIGURATION
+------------------------
+Expected assignments: 8
+Observed assignments: 8
+Reader assignments: 6
+Contributor assignments: 2
+Unexpected direct Northstar group assignments: 0
+
+Configuration assessment: PASS
+
+AZURE EFFECTIVE AUTHORIZATION
+-----------------------------
+Identity: ns-soc01
+
+Security resource group read:
+HTTP 200 - PASS
+
+Finance resource group read:
+HTTP 403 - PASS
+
+Infrastructure resource group read:
+HTTP 403 - PASS
+
+Security resource group tag modification:
+Microsoft.Resources/tags/write
+Authorization denied - PASS
+
+Azure revalidation: 4/4 PASS
+
+SQL EFFECTIVE AUTHORIZATION
+---------------------------
+Database: NorthstarIAM
+
+SOC authorized SecurityEvents read: PASS
+SOC unauthorized FinancialTransactions read: PASS
+Auditor restricted employee view read: PASS
+Auditor restricted salary access denial: PASS
+
+SQL revalidation: 4/4 PASS
+
+NATIVE AUDIT OPERATIONAL STATUS
+------------------------------
+Server Audit: NorthstarIAM_Audit
+Enabled: 1
+OperationalStatus: STARTED
+
+Database Audit Specification: NorthstarIAM_DataAccess
+Enabled: 1
+
+SESSION SAFETY
+--------------
+EffectiveIdentity: dbo
+OpenTransactions: 0
+
+REMEDIATION STATUS
+------------------
+Finding: RBAC-001
+Status: Remediated
+Final authorization revalidation: PASS
+
+ASSESSMENT LIMITATIONS
+----------------------
+Authorization testing was representative.
+Azure assignment inspection was limited to direct
+Northstar group assignments at resource group scope.
+SQL identities were tested through impersonation.
+
+Personal account identifiers, tenant identifiers,
+subscription identifiers, and object identifiers
+have been excluded from this evidence summary.
+
+FINAL RESULT
+------------
+Configuration integrity: PASS
+Authorization revalidation: 8/8 PASS
+Native audit operational validation: PASS
+Session safety verification: PASS

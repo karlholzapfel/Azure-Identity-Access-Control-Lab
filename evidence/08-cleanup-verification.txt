@@ -1,0 +1,62 @@
+NORTHSTAR FINANCIAL SERVICES
+Azure Identity and Access Control Engineering Lab
+Decommissioning Verification
+
+Date: 2026-12-18
+Status: PASS
+
+PRE-DELETION INVENTORY
+----------------------------------------
+Resource groups: 3
+Deployed Azure resources: 0
+Lab users: 5
+Lab security groups: 5
+
+All resource groups were verified as empty and associated
+with the Northstar IAM lab before deletion.
+
+RESOURCE GROUP REMOVAL
+----------------------------------------
+rg-northstar-security: SUCCESS
+rg-northstar-finance: SUCCESS
+rg-northstar-infrastructure: SUCCESS
+
+IDENTITY REMOVAL
+----------------------------------------
+ns-auditor01: SUCCESS
+ns-finance01: SUCCESS
+ns-infra01: SUCCESS
+ns-secadmin01: SUCCESS
+ns-soc01: SUCCESS
+
+SECURITY GROUP REMOVAL
+----------------------------------------
+SG-Northstar-SOC-Analysts: SUCCESS
+SG-Northstar-Security-Admins: SUCCESS
+SG-Northstar-Finance-Analysts: SUCCESS
+SG-Northstar-Infrastructure-Admins: SUCCESS
+SG-Northstar-Auditors: SUCCESS
+
+POST-DELETION VERIFICATION
+----------------------------------------
+Remaining lab users: 0
+Remaining lab groups: 0
+Remaining resource groups: 0
+
+CLEANUP ASSESSMENT
+----------------------------------------
+All targeted Azure and Entra objects were removed from
+the active environment.
+
+No billable Azure resources were deployed during the lab.
+Final billing balance was not independently verified.
+
+Subscription-level administrative access was outside
+the deletion scope.
+
+Recoverable directory objects were not permanently purged.
+
+The local SQL Server lab was excluded from Azure cleanup.
+
+This document is a sanitized summary of observed
+decommissioning results.

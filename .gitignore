@@ -1,0 +1,20 @@
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+credentials.json
+secrets.json
+
+# Native SQL Server files
+*.sqlaudit
+*.mdf
+*.ldf
+*.bak
+
+# Local editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
