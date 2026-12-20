@@ -51,3 +51,56 @@ FOR SERVER AUDIT NorthstarIAM_Audit
     ADD (DELETE ON DATABASE::NorthstarIAM BY public)
 WITH (STATE = ON);
 GO
+USE NorthstarIAM;
+GO
+
+EXECUTE AS USER = 'ns_soc01';
+
+SELECT USER_NAME() AS EffectiveIdentity;
+
+-- Authorized read
+
+SELECT * FROM dbo.SecurityEvents;
+
+-- Unauthorized read
+
+BEGIN TRY
+    SELECT * FROM dbo.FinancialTransactions;
+END TRY
+BEGIN CATCH
+    PRINT ERROR_MESSAGE();
+END CATCH;
+
+REVERT;
+GO
+
+EXECUTE AS USER = 'ns_finance01';
+
+SELECT USER_NAME() AS EffectiveIdentity;
+
+-- Unauthorized modification
+
+BEGIN TRANSACTION;
+
+BEGIN TRY
+    UPDATE dbo.FinancialTransactions
+    SET Amount = 1.00
+    WHERE TransactionID = 2001;
+END TRY
+BEGIN CATCH
+    PRINT ERROR_MESSAGE();
+END CATCH;
+
+IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION;
+
+REVERT;
+GO
+
+-- Allow asynchronous audit delivery
+
+WAITFOR DELAY '00:00:03';
+
+SELECT
+    USER_NAME() AS RestoredIdentity,
+    @@TRANCOUNT AS OpenTransactions;

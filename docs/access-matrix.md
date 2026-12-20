@@ -38,9 +38,21 @@ No business-role test identity is authorized to:
 
 ## Implementation Status
 
-- Entra identities: Provisioned
-- Security groups: Provisioned
-- Group memberships: Verified
-- Azure RBAC assignments: Implemented and verified
-- SQL permissions: Pending
-- Authorization testing: Pending
+| Control Component | Status |
+|---|---|
+| Entra test identities | Provisioned |
+| Entra security groups | Provisioned |
+| Security group memberships | Verified |
+| Azure RBAC assignments | Implemented and verified |
+| Azure authorization testing | 28/28 executed baseline tests passed |
+| Azure excessive-permission remediation | Validated |
+| SQL database identities and roles | Implemented and verified |
+| SQL object-level permissions | Implemented and verified |
+| SQL restricted auditor views | Implemented and validated |
+| SQL authorization testing | 12/12 executed tests passed |
+| Native SQL Server auditing | Implemented and operational |
+| Native audit validation | 3/3 intended scenarios captured |
+
+## Validation Limitations
+
+Azure and SQL authorization testing was representative rather than exhaustive. Two SOC cross-scope Azure write tests were not executed. SQL authorization was tested through database user impersonation rather than independent authentication. Native SQL audit capture was validated for SELECT and UPDATE permission checks.
